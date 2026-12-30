@@ -14,7 +14,7 @@
 - paired difference: **-25.0%**, 95% bootstrap interval [-42.5%, -7.5%]
 - McNemar exact on the 16 questions that changed: **p = 0.0213** (13 broke, 3 fixed)
 - answer-rate change: McNemar p = 0.0007
-- with 40 questions, this test can only detect a change of about **27%** (80% power, alpha 0.05). A smaller change is not evidence of no change.
+- with 40 questions, this test can only reliably detect a change of about **27%** (80% power, alpha 0.05, unpaired approximation; the pairing makes the real threshold smaller, so read this as a ceiling). A smaller change is not evidence of no change.
 
 ## Questions whose result changed
 

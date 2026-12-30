@@ -27,7 +27,7 @@ $ python -m ragmon compare --before data/runs/run-policyfinder-hybrid.json \
 - paired difference: **-25.0%**, 95% bootstrap interval [-42.5%, -7.5%]
 - McNemar exact on the 16 questions that changed: **p = 0.0213** (13 broke, 3 fixed)
 - answer-rate change: McNemar p = 0.0007
-- with 40 questions, this test can only detect a change of about **27%** (80% power, alpha 0.05). A smaller change is not evidence of no change.
+- with 40 questions, this test can only reliably detect a change of about **27%** (80% power, alpha 0.05, unpaired approximation; the pairing makes the real threshold smaller, so read this as a ceiling). A smaller change is not evidence of no change.
 ```
 
 Those two runs are real: the same service, the same 40 questions, once with hybrid retrieval and once switched to keyword-only. The regression is the one the eval harness found by hand; this tool is what would have caught it in CI.
@@ -155,6 +155,7 @@ ragmon/cli.py       drift, compare, power
 - **The statistics are asymptotic in places.** The KS p-value uses the Kolmogorov limit with a small-sample correction and assumes a continuous distribution, which is why query length uses a histogram test instead. At 30 to 100 events per window, treat p-values near the line as approximate.
 - **The pass rule is one definition.** End to end means "right answer, right page, or a correct refusal". It reproduces the eval harness's own end-to-end figure on all four runs in `data/runs/`, but a system that paraphrases correctly without the recorded answer key will be undercounted.
 - **The synthetic streams are a model of traffic**, not traffic. They measure the monitor; they say nothing about the assistant.
+- **The minimum detectable effect is an approximation.** It comes from the usual two-proportion power formula, which ignores the pairing. Paired results are more informative than that, so the printed figure is a ceiling on what the run can detect, not an exact threshold.
 - **No automatic diagnosis.** It tells you a rate moved and which questions broke; finding the cause is still work.
 
 ## Licence

@@ -116,6 +116,6 @@ def test_compare_markdown_states_the_sample_limit():
         load_run(RUNS / "run-policyfinder-bm25.json"),
     )
     text = compare_markdown(cmp)
-    assert "can only detect a change of about" in text
+    assert "can only reliably detect a change of about" in text
     assert "McNemar" in text
     assert json.loads(json.dumps(compare_json(cmp)))["verdict"] == "alert"

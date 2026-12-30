@@ -108,8 +108,9 @@ def compare_markdown(cmp: Comparison) -> str:
     if cmp.answer_rate_p is not None:
         lines.append(f"- answer-rate change: McNemar p = {cmp.answer_rate_p:.4f}")
     lines.append(
-        f"- with {cmp.n_paired} questions, this test can only detect a change of about "
-        f"**{cmp.mde:.0%}** (80% power, alpha 0.05). A smaller change is not evidence of no change."
+        f"- with {cmp.n_paired} questions, this test can only reliably detect a change of about "
+        f"**{cmp.mde:.0%}** (80% power, alpha 0.05, unpaired approximation; the pairing makes "
+        "the real threshold smaller, so read this as a ceiling). A smaller change is not evidence of no change."
     )
     lines.append("")
     changed = [d for d in cmp.diffs if d.kind != "unchanged"]
