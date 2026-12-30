@@ -1,0 +1,56 @@
+{
+  "null": {
+    "runs": 100,
+    "events": 2000,
+    "alert_rate": 0.0,
+    "watch_rate": 0.04,
+    "ok_rate": 0.96,
+    "alert_by_check": {}
+  },
+  "regress 10pp": {
+    "runs": 100,
+    "events": 2000,
+    "alert_rate": 0.0,
+    "watch_rate": 0.2,
+    "ok_rate": 0.8,
+    "alert_by_check": {}
+  },
+  "regress 35pp": {
+    "runs": 100,
+    "events": 2000,
+    "alert_rate": 1.0,
+    "watch_rate": 0.0,
+    "ok_rate": 0.0,
+    "alert_by_check": {
+      "empty_retrieval": 1.0,
+      "refusal_rate": 1.0
+    }
+  },
+  "regress 35pp, 200/window": {
+    "runs": 100,
+    "events": 400,
+    "alert_rate": 0.91,
+    "watch_rate": 0.09,
+    "ok_rate": 0.0,
+    "alert_by_check": {
+      "empty_retrieval": 0.91,
+      "refusal_rate": 0.91,
+      "top_page_mix": 0.1,
+      "topic_mix": 0.03
+    }
+  },
+  "new topic": {
+    "runs": 100,
+    "events": 2000,
+    "alert_rate": 1.0,
+    "watch_rate": 0.0,
+    "ok_rate": 0.0,
+    "alert_by_check": {
+      "empty_retrieval": 1.0,
+      "query_length": 1.0,
+      "refusal_rate": 1.0,
+      "topic_mix": 1.0,
+      "vocabulary_novelty": 1.0
+    }
+  }
+}

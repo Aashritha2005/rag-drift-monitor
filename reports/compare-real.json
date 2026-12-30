@@ -1,0 +1,110 @@
+{
+  "verdict": "alert",
+  "before": {
+    "system": "policyfinder-http-hybrid",
+    "description": "Campus Policy Finder service, default hybrid mode (BM25 + bge-small dense), port 8078",
+    "pass": 24,
+    "rate": 0.6
+  },
+  "after": {
+    "system": "policyfinder-http",
+    "description": "Campus Policy Finder service, RETRIEVAL_MODE=bm25, port 8077",
+    "pass": 14,
+    "rate": 0.35
+  },
+  "n_paired": 40,
+  "diff": -0.25,
+  "diff_ci": [
+    -0.42500000000000004,
+    -0.07500000000000001
+  ],
+  "mcnemar_p": 0.021270751953125,
+  "regressions": 13,
+  "improvements": 3,
+  "mde": 0.2720775526753041,
+  "answer_rate_before": 0.8333333333333334,
+  "answer_rate_after": 0.3333333333333333,
+  "answer_rate_p": 0.000728607177734375,
+  "changed_items": [
+    {
+      "item_id": "oak-dev-01",
+      "question": "What GPA puts a student in good standing at Oakton College?",
+      "kind": "improvement"
+    },
+    {
+      "item_id": "oak-dev-04",
+      "question": "How does a student withdraw from a class at Oakton?",
+      "kind": "regression"
+    },
+    {
+      "item_id": "gd-dev-07",
+      "question": "Can a student carry a mobile phone into the examination hall at GD Goenka?",
+      "kind": "regression"
+    },
+    {
+      "item_id": "gd-dev-08",
+      "question": "How early must a GD Goenka student report to the examination centre?",
+      "kind": "regression"
+    },
+    {
+      "item_id": "gd-dev-09",
+      "question": "How late can a GD Goenka student arrive before the invigilator may refuse admission to the exam hall?",
+      "kind": "regression"
+    },
+    {
+      "item_id": "ev-dev-11",
+      "question": "How many hours per semester make an undergraduate student full-time at the University of Evansville?",
+      "kind": "regression"
+    },
+    {
+      "item_id": "ev-dev-12",
+      "question": "What share of attempted credit hours must an Evansville student complete to keep financial aid?",
+      "kind": "regression"
+    },
+    {
+      "item_id": "dev-un-16",
+      "question": "What is the price of a vegetarian thali in the campus cafeteria?",
+      "kind": "regression"
+    },
+    {
+      "item_id": "oak-tst-22",
+      "question": "What term GPA makes an Oakton student a President's Scholar?",
+      "kind": "regression"
+    },
+    {
+      "item_id": "gd-tst-26",
+      "question": "How long does GD Goenka keep a student's caution fee refundable after they leave?",
+      "kind": "regression"
+    },
+    {
+      "item_id": "gd-tst-30",
+      "question": "When must a GD Goenka student tie up the answer book before the exam ends?",
+      "kind": "regression"
+    },
+    {
+      "item_id": "ev-tst-33",
+      "question": "What maximum time frame does Evansville allow for finishing a degree?",
+      "kind": "regression"
+    },
+    {
+      "item_id": "tst-un-37",
+      "question": "How much does a student parking permit cost?",
+      "kind": "regression"
+    },
+    {
+      "item_id": "tst-un-38",
+      "question": "What is the monthly fee for the campus gym membership?",
+      "kind": "improvement"
+    },
+    {
+      "item_id": "tst-un-39",
+      "question": "Does the college accept cryptocurrency for tuition payments?",
+      "kind": "regression"
+    },
+    {
+      "item_id": "tst-un-40",
+      "question": "How much will the bookstore pay for buying back a used textbook?",
+      "kind": "improvement"
+    }
+  ]
+}

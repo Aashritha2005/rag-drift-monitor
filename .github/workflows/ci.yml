@@ -1,0 +1,43 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install test dependency
+        run: pip install pytest
+      - name: Unit tests
+        run: python -m pytest -q
+      - name: Drift on the real log pair must alert
+        run: |
+          set +e
+          python -m ragmon drift --baseline data/logs/baseline.jsonl --current data/logs/current.jsonl --json /tmp/drift.json
+          code=$?
+          set -e
+          echo "exit code $code"
+          test "$code" = "2"
+          python -c "import json;d=json.load(open('/tmp/drift.json'));assert d['verdict']=='alert',d['verdict'];print('verdict', d['verdict'])"
+      - name: Paired comparison of the two real runs must alert
+        run: |
+          set +e
+          python -m ragmon compare --before data/runs/run-policyfinder-hybrid.json --after data/runs/run-policyfinder-bm25.json --json /tmp/compare.json
+          code=$?
+          set -e
+          echo "exit code $code"
+          test "$code" = "2"
+          python -c "import json;d=json.load(open('/tmp/compare.json'));assert d['n_paired']==40;assert d['mcnemar_p']<0.05;print('mcnemar p', d['mcnemar_p'])"
+      - name: The power command still reports the limit of 40 questions
+        run: python -m ragmon power --p1 0.6 --n 40

@@ -1,0 +1,2 @@
+# The monitor itself needs only the Python standard library.
+pytest>=8
